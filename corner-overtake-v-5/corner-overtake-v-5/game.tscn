@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://bd3vij2db4aoy"]
+
+[ext_resource type="Script" uid="uid://yc6veeqqxw6c" path="res://scripts/game_state.gd" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://by7wmwac6ircr" path="res://scripts/board_renderer.gd" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://buxep24tqnyes" path="res://scripts/input_handler.gd" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://beph6i6hjdkgt" path="res://scripts/tray_content.gd" id="4_fc0e3"]
+[ext_resource type="Script" uid="uid://23xy4ximq8sk" path="res://scripts/turn_display,.gd" id="5_7jktm"]
+[ext_resource type="Script" uid="uid://c7jbvdivmsd5d" path="res://scripts/piece_counter.gd" id="5_j5wjh"]
+[ext_resource type="Script" uid="uid://fv26cju3lyb0" path="res://scripts/handoff_screen.gd" id="6_ryrav"]
+[ext_resource type="Script" uid="uid://bpy8dedhb8a48" path="res://scripts/drag_preview.gd" id="7_eow3j"]
+
+[node name="Game" type="Node2D" unique_id=1855198793]
+script = ExtResource("1_80nbo")
+
+[node name="BoardRenderer" type="Node2D" parent="." unique_id=845762421]
+position = Vector2(90, 4)
+script = ExtResource("2_e2o6t")
+
+[node name="InputHandler" type="Node" parent="." unique_id=852116619]
+script = ExtResource("3_feb5d")
+
+[node name="GlyphTray" type="Control" parent="." unique_id=720802869]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 14.0
+offset_bottom = 640.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="GlyphTray" unique_id=1523716886]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TrayContent" type="Control" parent="GlyphTray/ScrollContainer" unique_id=1703132321]
+custom_minimum_size = Vector2(80, 1300)
+layout_mode = 2
+script = ExtResource("4_fc0e3")
+
+[node name="PieceCounter" type="Control" parent="." unique_id=865920843]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 645.0
+offset_right = 404.0
+offset_bottom = 675.0
+script = ExtResource("5_j5wjh")
+
+[node name="Label" type="Label" parent="PieceCounter" unique_id=725910333]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 16
+text = "Blue: 21 Red: 21"
+
+[node name="TurnDisplay" type="Control" parent="." unique_id=147224532]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 700.0
+offset_right = 50.0
+offset_bottom = 740.0
+script = ExtResource("5_7jktm")
+
+[node name="Label" type="Label" parent="TurnDisplay" unique_id=1352087858]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Ready"
+horizontal_alignment = 1
+
+[node name="HandoffScreen" type="ColorRect" parent="." unique_id=373209425]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("6_ryrav")
+
+[node name="Label" type="Label" parent="HandoffScreen" unique_id=158545942]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="HandoffScreen" unique_id=2049117242]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 400.0
+offset_right = 366.0
+offset_bottom = 431.0
+text = "Continue"
+
+[node name="MenuBtn" type="Button" parent="HandoffScreen" unique_id=1155550827]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 460.0
+offset_right = 390.0
+offset_bottom = 500.0
+text = "Menu"
+
+[node name="DragPreview" type="Control" parent="." unique_id=573732680]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 960.0
+offset_bottom = 720.0
+mouse_filter = 2
+script = ExtResource("7_eow3j")
