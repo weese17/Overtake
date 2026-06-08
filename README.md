@@ -1,2 +1,52 @@
-# Overtake
-Overtake: tactical polyomino placement on 20x20 focusing on corner control, board pressure, and efficiency. Start from corner gates, expand only via corner-touching (no side touches). Goal: place most pieces, deny space, preserve legal corners.
+**Game Description**
+Overtake is a tactical polyomino placement game built around corner control, board pressure, and efficient piece use. Players take turns placing shaped pieces on a 20x20 board. Each player starts from their own corner gate, then must keep expanding by touching their own pieces only by corners. Side-touching your own pieces is blocked, but corner-touching keeps your territory connected. The goal is to place as much material as possible, deny future space to opponents, preserve legal corners, and avoid getting trapped with unplayable pieces.
+
+**Feature List**
+- Full 21-piece set using 1-cell, 2-cell, 3-cell, 4-cell, and 5-cell pieces.
+- Duplicate flipped-only pieces were removed earlier, so the playable set is cleaner.
+- 20x20 board with visible grid, major grid lines, shadows, and themed board colors.
+- 2-player, 3-player, and 4-player match support.
+- 1v1 layout puts Player 1 on the left and Player 2 on the right.
+- Top in-game control bar spans across the board in one-v-one.
+- Player docks show player name, remaining pieces, remaining cells, and clock/time.
+- Active player dock pulses and highlights with that player’s color.
+- Piece trays support clicking, dragging, selecting anchors, and double-click placement.
+- Board preview shows valid placement in green and blocked placement in red.
+- Invalid placement feedback shakes/flashes briefly.
+- Last placed cells are highlighted with a placement pop animation.
+- Legal move hint markers show corner opportunities.
+- Staging system lets a player stage a piece before confirming.
+- Clear-stage/undo behavior is restricted for human-vs-human matches.
+- No-move detection now prevents a player from being stuck forever when no legal move remains.
+- Game ends when all remaining players have no legal moves.
+- Timeout win handling exists for clocked/ranked games.
+- Ranked tie-break sorting uses remaining cells, remaining pieces, placed cells, move time, and final move order.
+- Local match modes include humans, bots, and mixed humans plus bots.
+- Bot difficulty levels include Easy, Normal, Hard, and Expert.
+- AI scoring looks at piece size, blocking, corner links, open space, edge play, and center control.
+- AI trainer profile learns from player moves.
+- Trainer bot has Adaptive and Brutal modes.
+- AI can be enabled/disabled from Settings.
+- Auto Upload setting exists for future AI/profile sharing behavior.
+- “Play Against My AI Self” appears only when AI is allowed.
+- Online and Ranked menu lanes are present as queue previews.
+- Online backend is clearly marked as still required before live matchmaking can run.
+- Main menu order is Online, Ranked, Local, AI.
+- Quick Play has been removed.
+- Center dashboard includes game title, selected match information, top ranked placeholders, news, and friends online list.
+- Player profile panel shows avatar, privacy, level, rank progress, win/loss, ELO, badges, matches, wins, favorite mode, and AI-self button.
+- Profile progress still displays even when values are zero.
+- Edit Profile button has been removed.
+- Profile privacy can be set to Private/Public through Settings.
+- Settings include screen ratio, background theme, profile privacy, AI toggles, player colors, and key bindings.
+- Screen ratios include Native, 16:9, 16:10, 4:3, and 21:9.
+- Background themes include black and white.
+- Player colors support presets and custom color wheel selection.
+- Color swatches and color wheel buttons show chosen colors clearly.
+- Keyboard controls include movement, rotate, flip, next/previous piece, place, mouse place, and clear stage.
+- Controller support includes D-pad/left stick movement, A place, B clear, X flip, Y rotate, and shoulders for piece switching.
+- In-game key binding panel supports keyboard, mouse, and controller inputs.
+- Settings key binding panel supports the same input types.
+- Handoff/game-over screen shows winner, match summary, ranked results, rematch, and menu options.
+- Menu has animated background piece cards and themed panel styling.
+- The project is currently feature-rich but still has one major cleanup target: `menu.gd` is large and should eventually be split into menu layout, profile panel, online modal, and dashboard modules.
